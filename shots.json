@@ -1,0 +1,6 @@
+[
+  {"name":"1-hero.jpg","query":"?shot=hero&seed=1","cover":true},
+  {"name":"2-cauldron.jpg","query":"?shot=cauldron&seed=1"},
+  {"name":"3-writing.jpg","query":"?shot=writing&seed=1"},
+  {"name":"4-ending.jpg","query":"?shot=ending&seed=1"}
+]
