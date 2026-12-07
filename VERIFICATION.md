@@ -92,5 +92,55 @@ Screenshot browser errors, remote requests, and failed requests: all 0. Capture
 metadata and script are outside the repository in `screenshots.json` and
 `capture.mjs` under `/tmp/inkbound-verification/`.
 
-Deterministic dossier build results will be recorded after the build milestone.
-No submission or bundle check has been run.
+## Deterministic build milestone
+
+Both builds completed with exit 0 and printed the dossier-written message.
+Build artifacts remain outside the repository, as required.
+
+First command, from `/tmp/inkbound-verification`:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node /tmp/inkbound-bookshop/main.ts
+```
+
+Second command, from `/`, also verifies independence from the working directory:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/inkbound-verification/out-second node /tmp/inkbound-bookshop/main.ts
+diff -r /tmp/inkbound-verification/out /tmp/inkbound-verification/out-second
+```
+
+The recursive diff returned exit 0 with no output: byte-identical builds.
+Neither build refused, and neither command invoked makefun check or submit.
+Both output trees contain 21 entries and 1,918,452 regular-file bytes.
+The dossier is 1,084,592 bytes, schema `makefun/dossier/v1`, cover index 0.
+Its text is 92,127 UTF-8 bytes and includes every source file without truncation.
+All four embedded image byte arrays and SHA-256 values match the screenshots.
+Dossier SHA-256:
+`1af0caefb4b93e9cce07cc9c585f8f22db5babb64f5947f19c1f0ca8c4a47ce0`.
+
+The delivered game remains 91,235 bytes, 13 files and one directory (14 entries,
+cap 993), with index.html at 765 bytes. The source has 1,408 lines across the
+HTML, CSS, and 11 browser modules. No symlinks occur in the output. All 11 JS
+syntax checks passed again; `git diff --check` passed. Comparing against the
+starting commit confirms no changes to game/, main.ts, serve.ts, shots.json,
+vendor/, or .makefun/. The vendored dossier library still matches the kit.
+
+## Scope and remaining work
+
+This session adds only four real browser screenshots and this authored record.
+No gameplay fixes were needed by the exercised chains. The observed small
+composition limitation is the partly covered cauldron quill, described above.
+Browser evidence covers desktop Chromium, not other browsers or a human
+assessment of synthesized sound. Tested wrong actions recover; this is not a
+claim of exhaustive coverage of every possible action permutation.
+
+No makefun submission, bundle generation, or bundle check has been run. The next
+session is limited to kit check and bundle dry-run with the complete recorded
+session chain, then submission only on explicit user order. Session 1b stops
+after committing, pushing main, and reporting local/remote HEAD equality.
+
+Milestones already published before this final build record:
+`5bab2ad` (browser verification) and `c0e94fc` (four screenshots).
+The final commit's full SHA and remote match are reported in the session's final
+response; this file cannot include its own commit hash without changing it.
