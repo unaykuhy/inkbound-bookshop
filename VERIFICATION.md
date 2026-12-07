@@ -165,3 +165,98 @@ console errors, failed requests, or remote requests during this capture.
 After the source change, two `main.ts` builds both completed successfully. Their
 output directories compared byte for byte with `diff -r`, returning exit 0 and
 no differences. `git diff --check` also returned exit 0.
+
+makefun anchor 6fbc4375f49b04d811dcc3775a46ef11436b6bac round 34603387
+
+## Session 3: figure, clock and first-page corrections
+
+Started at 658bdbfdf71ef2ce60db24d684ee0daee284d9d2 on main with a clean tree.
+The freshness round is unchanged. This session is limited to a fully visible
+Emrys in the wide scene, clock hands matching the header, a faint first-page
+name, the affected browser screenshots, and fresh verification. No submission,
+bundle generation, or kit check is authorized in this session.
+
+### Scoped corrections
+
+`game/src/paint.js` now paints Emrys beside the near right corner of the
+counter. His silhouette spans approximately y357–546, clear of the HUD at
+y553: dark hair, a left-facing profile, shoulders, hood, folded apprentice
+robes, two sleeves and hands, belt, and both boots. The figure faces Morgana
+from behind in three-quarter view. An independent visual review of the new
+hero and TRUE ending confirmed the full figure, required props and panels
+uncovered, and Balthazar still visible beside him.
+
+`game/src/world.js` exports the shop's existing held time through `shopTime`.
+`game/src/render.js` uses its label; both wide and enlarged clock painters use
+its hour and minute. Browser instrumentation recorded the actual wide-dial
+hand endpoints: the hero resolves to minute 47 and hour 11.783333333333319;
+writing and ending resolve to minute 59 and hour 11.983333333333325. Those
+agree with the visible 11:47 and 11:59 header labels. The independent hero
+review also confirmed the dial visually agrees with 11:47.
+
+The open grimoire's left, first page now carries faint italic ink reading
+“Emrys Thornwhisper,” aligned with its ruled lines. The bookmark retains its
+existing name. Browser paint instrumentation observed separate italic page
+and upright bookmark text, and the independent writing-shot review confirmed
+both are visible. The first-page inscription also appears in the TRUE ending.
+
+No puzzle transitions, dialogue, ending conditions, hotspot coordinates,
+stylesheets, staging, anchor data, or build entrypoints changed. The vendored
+dossier module remains byte-identical to the kit copy. Each touched source
+and this record received separate edit passes; no art was imported.
+
+### Fresh browser evidence
+
+Ran `/tmp/inkbound-verification/playtest.mjs` and `edge-cases.mjs` against the
+corrected game in real Chromium: 45 plus 40 named checks passed, 85 total.
+All 20 hotspots were clicked with distinct visible reactions. The main chain
+alone reached GOOD; continuing through the side goals reached TRUE; the
+deliberate midnight choice reached BAD. All 32 exercised wrong-action
+reactions remained retryable, including missing ingredients, wrong ink,
+riddle, clock, brewing order, and names. No exercised path soft-locked.
+
+The ordinary playthrough recorded 0 console/page errors, 0 remote requests,
+0 failed requests, and 0 requests during gameplay after static loading.
+Its 26 local static loads cover two fresh document loads. The separate
+offline run reached five ending outcomes across five fresh games with
+Chromium's network disabled: 65 static resources were fulfilled directly
+from repository bytes, with 0 gameplay requests, remote requests, failed
+requests, or console/page errors. Missing moonlight, ink and quill each
+recovered to GOOD; side goals before the main chain reached TRUE; waiting
+after opening preserved GOOD. Scripts, JSON logs and supporting images remain
+outside the repository under `/tmp/inkbound-verification/`.
+
+`/tmp/inkbound-session3-capture.mjs` captured hero, writing and ending directly
+from the game's seeded staging in Chromium 159.0.8154.6, at device scale 1,
+1280 × 720, JPEG quality 90. It waited for shot readiness and fonts. Two
+successive direct captures produced identical respective bytes and hashes,
+also matching the reviewed previews; images were never edited. Capture
+errors, remote requests and failed requests were all 0. The Session 2
+cauldron image remains byte-identical. File headers verify all four images
+are 1280 × 720; every file is below 262144 bytes and all four hashes differ.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1-hero.jpg | 218432 | be7cc7ee150c0ccd5d12fe556801cbe60358a289597c913f946b2e53060a15fe |
+| 2-cauldron.jpg | 160232 | fbb07d61c32f590a62119e3178e22dac5d79c531429140e15a158231ec140509 |
+| 3-writing.jpg | 159857 | df75f5856c8adac3e9739b5dfda144d4bc4c1531c222b5a18b7e16d0606891ab |
+| 4-ending.jpg | 206478 | a1c03ae52912872f1f1766ec92cd6455431126eb8e9c670d76965021e95a21b0 |
+
+### Build and delivery verification
+
+All 11 browser modules passed `node --check`, including all three touched
+modules. Both `main.ts` runs exited 0, one starting from `/` and one from the
+repository, writing only `/tmp/inkbound-session3-build-a` and `-build-b`.
+`diff -r` returned 0 with no differences: byte-identical outputs.
+The dossier is 1090247 bytes with SHA-256
+`e97d52a55c8e412fd7fdfde45f33c7b36c3531bbdb8743823243d85ffc1bb921`.
+
+The game contains 93689 regular-file bytes, 13 files and one directory
+(14 entries), no symlinks, and a 765-byte index.html. Those are within the
+48 MiB, 993-entry and 1 MiB caps. `git diff --check` passed. GitHub visibility
+is PUBLIC and the default branch is main.
+
+Known gaps within the three requested fixes: none observed. No makefun
+submit, bundle, or check command was run in this session. The next step is a
+fresh bundle and kit check, then submission only on the user's explicit
+order. The final response records the pushed local and remote HEAD values.

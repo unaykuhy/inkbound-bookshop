@@ -1,6 +1,6 @@
 import { paintScene, paintDetail } from './paint.js';
 import { HOTSPOTS, FIREFLIES } from './hotspots.js';
-import { goals } from './world.js';
+import { goals, shopTime } from './world.js';
 
 const symbols = { 'Silver Bookmark':'♜', 'Empty Ink Bottle':'♧', 'Moonlit Ink Bottle':'☾', 'Silver Quill':'⌁', 'True Ink':'✦', 'Milk':'♧', 'Tea':'♨', 'Fireflies':'✧' };
 const endings = {
@@ -20,11 +20,12 @@ export function createRenderer(canvas, ui, seed) {
   let previous = '';
   function hud(state, options) {
     const quest = goals(state);
+    const clock = shopTime(state);
     const line = state.dialogue || { speaker:'Morgana Inkwell',text:"That book bites. Don't open it without the true ink." };
     const items = state.inventory.filter((name)=>!name.startsWith('Lost Spell:'));
     if(state.spells.length) items.push(`Lost Spells (${state.spells.length}/3)`);
     const inventory = items.map((name) => `<button class="item${state.selected === name ? ' selected' : ''}" data-item="${escapeText(name)}" aria-label="Examine ${escapeText(name)}"><span class="item-icon">${symbols[name] || (name.includes('Spell') ? '✧' : '◈')}</span><span>${escapeText(name)}</span></button>`).join('');
-    return `<header class="topbar"><div class="brand">The Inkbound Bookshop</div><div class="edition">A MYSTERY OF FORGOTTEN NAMES</div><div class="top-spacer"></div><span class="time">◷ ${state.flags.clock ? '11:59' : '11:47'} · MIDNIGHT WAITS</span><button class="tool" data-command="journal">JOURNAL [J]</button><button class="tool" data-command="hints">HOTSPOTS [H]</button><button class="tool" data-command="mute">${options.muted ? 'SOUND OFF' : 'SOUND ON'} [M]</button></header>
+    return `<header class="topbar"><div class="brand">The Inkbound Bookshop</div><div class="edition">A MYSTERY OF FORGOTTEN NAMES</div><div class="top-spacer"></div><span class="time">◷ ${clock.label} · MIDNIGHT WAITS</span><button class="tool" data-command="journal">JOURNAL [J]</button><button class="tool" data-command="hints">HOTSPOTS [H]</button><button class="tool" data-command="mute">${options.muted ? 'SOUND OFF' : 'SOUND ON'} [M]</button></header>
     <section class="quest" aria-label="Quest Log"><h2>QUEST LOG</h2>${quest.map((q,i)=>`<p class="${i===0?'main-goal ':''}${q.done?'done':''}"><span class="goal-mark">${q.done?'✓':'◇'}</span>${escapeText(q.label)}</p>`).join('')}</section>
     <section class="dialogue" aria-label="Dialogue"><div class="speaker">${escapeText(line.speaker)}</div><p class="line${line.text.length>110?' long':''}">${escapeText(line.text)}</p><p class="subline">${state.view ? 'DETAIL VIEW · ESC TO RETURN TO THE SHOP' : 'CLICK TO INVESTIGATE · BALTHAZAR ALWAYS HAS A HINT'}</p></section>
     <section class="inventory" aria-label="Inventory"><span class="inventory-title">INVENTORY</span>${inventory}<span class="inventory-note">${state.inventory.length <= 5 ? 'Objects remember their purpose.' : ''}</span></section>`;

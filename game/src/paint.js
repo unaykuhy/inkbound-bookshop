@@ -1,4 +1,5 @@
 import { createRandom } from './random.js';
+import { shopTime } from './world.js';
 
 // Every visible surface is a locally painted canvas: layered pigment, warm grain and cold light.
 const TAU = Math.PI * 2;
@@ -239,7 +240,7 @@ function cat(c, x, y, scale = 1, portraitCat = false) {
   ellipse(c, -17, 39, 11, 5, '#344846'); ellipse(c, 17, 39, 11, 5, '#344846'); c.restore();
 }
 
-function clock(c, x = 1070, y = 363, scale = 1, time = 0) {
+function clock(c, x = 1070, y = 363, scale = 1, time = 0, heldTime = { hour: 11, minute: 47 }) {
   c.save(); c.translate(x, y); c.scale(scale, scale);
   path(c, [[-29, 123], [-27, -10], [-36, -43], [-27, -77], [0, -92], [27, -77], [36, -43], [27, -10], [29, 123]], grad(c, -34, 0, 34, 0, [[0, '#2b2923'], [.2, '#816443'], [.45, '#493b29'], [.8, '#382b22'], [1, '#af8b57']]), '#b49a68', 1.5);
   ellipse(c, 0, -45, 30, 30, '#302f29', '#b7a26a', 3);
@@ -248,7 +249,11 @@ function clock(c, x = 1070, y = 363, scale = 1, time = 0) {
     const a = i / 12 * TAU - Math.PI / 2;
     line(c, Math.cos(a) * 21, -45 + Math.sin(a) * 21, Math.cos(a) * 24, -45 + Math.sin(a) * 24, '#39433a', 1);
   }
-  line(c, 0, -45, -3, -66, '#34423c', 1.8); line(c, 0, -45, -11, -56, '#34423c', 2.2); ellipse(c, 0, -45, 2.3, 2.3, '#5a583e');
+  const minuteAngle = heldTime.minute / 60 * TAU - Math.PI / 2;
+  const hourAngle = (heldTime.hour % 12 + heldTime.minute / 60) / 12 * TAU - Math.PI / 2;
+  line(c, 0, -45, Math.cos(minuteAngle) * 21, -45 + Math.sin(minuteAngle) * 21, '#34423c', 1.8);
+  line(c, 0, -45, Math.cos(hourAngle) * 15, -45 + Math.sin(hourAngle) * 15, '#34423c', 2.2);
+  ellipse(c, 0, -45, 2.3, 2.3, '#5a583e');
   path(c, [[-17, 4], [-17, 90], [17, 90], [17, 4]], '#14282a', '#a78c5d');
   const swing = Math.sin(time * 2.5) * 6;
   line(c, 0, 8, swing, 67, '#c7a562', 2);
@@ -336,6 +341,9 @@ function grimoire(c, x = 663, y = 387, scale = 1, open = false, writing = false)
       line(c, 20, -34 + i * 7, 102, -49 + i * 7, '#5f76565f', .7);
     }
     glow(c, 0, -20, 80, '#e3eab0', .65);
+    c.save(); c.translate(-62, -30); c.transform(1, .18, -.12, 1, 0, 0);
+    c.fillStyle = '#3d594b99'; c.font = 'italic 8px Georgia'; c.textAlign = 'center';
+    c.fillText('Emrys Thornwhisper', 0, 0); c.restore();
   }
   if (writing) {
     c.save(); c.translate(-7, 7); c.rotate(-.1);
@@ -393,15 +401,34 @@ function morgana(c, memory = false) {
 }
 
 function emrys(c, time = 0) {
-  c.save(); c.translate(654, 532);
-  ellipse(c, 0, 19, 56, 8, '#0a1518aa');
-  path(c, [[-48, 29], [-40, -14], [-19, -33], [19, -33], [39, -14], [48, 29]], grad(c, -40, 0, 44, 0, [[0, '#122b32'], [.4, '#375b5e'], [.6, '#1e3c43'], [1, '#0f2630']]), '#879684', .8);
-  path(c, [[-23, -30], [-7, -13], [0, 18], [9, -13], [24, -31], [15, -42], [-16, -42]], '#596c61', '#9da58b', .8);
-  ellipse(c, 0, -49 + Math.sin(time) * .4, 23, 27, '#2b3432', '#8b8f7b', .7);
-  path(c, [[-24, -49], [-24, -70], [-13, -82], [4, -85], [20, -75], [25, -54], [14, -59], [10, -48], [3, -58], [-7, -47], [-11, -58]], grad(c, -18, -80, 19, -48, [[0, '#655542'], [.4, '#3c3b33'], [1, '#242f2d']]), '#8b8060', .5);
-  for (let i = 0; i < 11; i++) line(c, -17 + i * 3, -72 - Math.sin(i) * 4, -16 + i * 3, -57 + Math.sin(i) * 4, '#c5ae7525', .8);
-  line(c, -22, -6, -28, 24, '#77908630', 2); line(c, 23, -5, 30, 24, '#090f1c90', 3);
-  path(c, [[-4, 13], [8, 13], [11, 29], [-9, 29]], '#9b7951', '#c9b177');
+  c.save(); c.translate(947, 422);
+  // The complete silhouette stands between the lantern and the keeper's cat.
+  ellipse(c, 0, 121, 28, 5, '#0a1518aa');
+  path(c, [[-14, 94], [-4, 94], [-4, 116], [-10, 121], [-23, 121], [-24, 117], [-15, 112]], '#192d30', '#879684', .7);
+  path(c, [[5, 96], [14, 94], [16, 114], [20, 120], [18, 123], [4, 122], [3, 116]], '#12252d', '#6c8078', .7);
+  path(c, [[-20, 103], [-17, -10], [-8, -20], [9, -19], [17, -10], [20, 102], [6, 107], [-20, 103]], grad(c, -22, 0, 23, 0, [[0, '#122b32'], [.4, '#375b5e'], [.6, '#1e3c43'], [1, '#0f2630']]), '#879684', .8);
+  for (let i = 0; i < 5; i++) {
+    const fold = -13 + i * 6;
+    c.beginPath(); c.moveTo(fold, 12); c.bezierCurveTo(fold + 5, 42, fold - 5, 74, fold + 1, 101);
+    c.strokeStyle = i % 2 ? '#77908630' : '#090f1c90'; c.lineWidth = i % 2 ? 1.2 : 2.5; c.stroke();
+  }
+  // One sleeve bends toward Morgana; the nearer arm falls beside the robe.
+  path(c, [[-16, -11], [-20, -2], [-19, 25], [-12, 30], [-9, 23], [-12, 12], [-10, -3]], grad(c, -20, 0, -9, 0, [[0, '#122b32'], [.6, '#375b5e'], [1, '#1e3c43']]), '#879684', .7);
+  path(c, [[-18, 22], [-18, -6], [-13, -13], [-9, -12], [-11, -5], [-12, 23]], '#29484b', '#779086', .6);
+  ellipse(c, -12, -13, 4, 3, '#b39c7a', '#8b8060', .6);
+  path(c, [[13, -10], [20, -2], [20, 24], [15, 43], [8, 40], [12, 21], [10, 4]], grad(c, 9, 0, 21, 0, [[0, '#375b5e'], [.55, '#1e3c43'], [1, '#0f2630']]), '#879684', .7);
+  path(c, [[9, 40], [15, 42], [14, 48], [10, 50], [7, 46]], '#a28d70', '#8b8060', .6);
+  path(c, [[-14, 34], [13, 32], [13, 37], [-14, 39]], '#6a5540', '#a28d60', .6);
+  path(c, [[2, 35], [8, 34], [9, 40], [3, 40]], '#9b7951', '#c9b177', .6);
+  path(c, [[-16, -18], [-7, -4], [2, 6], [13, -16], [9, -25], [-11, -26]], '#596c61', '#9da58b', .8);
+  ellipse(c, -2, -40 + Math.sin(time) * .2, 15, 20, '#2b3432', '#8b8f7b', .7);
+  path(c, [[-17, -46], [-20, -37], [-16, -34], [-16, -27], [-10, -23], [-7, -31], [-8, -45]], '#a28d70', '#8b8060', .5);
+  path(c, [[-18, -43], [-17, -58], [-7, -64], [5, -65], [15, -54], [17, -38], [11, -24], [2, -23], [-5, -29], [-8, -44], [-13, -38]], grad(c, -18, -61, 17, -27, [[0, '#655542'], [.4, '#3c3b33'], [1, '#242f2d']]), '#8b8060', .6);
+  for (let i = 0; i < 8; i++) {
+    const strand = -12 + i * 3.5;
+    line(c, strand, -55 - Math.sin(i) * 4, strand + 2, -36 + Math.sin(i) * 4, '#c5ae7525', .7);
+  }
+  line(c, -19, -34, -14, -33, '#5e5748', .7);
   c.restore();
 }
 
@@ -540,7 +567,7 @@ export function paintScene(c, state, time = 0, seed = 1) {
   c.drawImage(roomCache.get(seed), 0, 0);
   const flags = state.flags ?? {};
   if (flags.freed) portrait(c, true);
-  clock(c, 1070, 363, 1, time);
+  clock(c, 1070, 363, 1, time, shopTime(state));
   morgana(c, flags.memory);
   candle(c, 599, 193 + Math.sin(time) * 3, time, .87);
   candle(c, 660, 166 + Math.sin(time + 1) * 4, time, 1);
@@ -589,7 +616,7 @@ export function paintDetail(c, state, view, time = 0, seed = 1) {
     c.fillText('Moonlight · keeper’s ink · silver', 264, 188); c.fillText('One minute before midnight.', 264, 215);
     candle(c, 1043, 265, time, 1.5);
   } else if (view === 'clock') {
-    clock(c, 641, 327, 2.55, time);
+    clock(c, 641, 327, 2.55, time, shopTime(state));
     parchment(c, 850, 158, 251, 229, random);
     c.fillStyle = '#374d42'; c.font = '19px Georgia'; c.textAlign = 'center'; c.fillText('The last star falls', 977, 218);
     c.fillText('at one minute', 977, 251); c.fillText('to midnight.', 977, 284);

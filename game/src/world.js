@@ -17,6 +17,12 @@ export function startGame(state) {
   say(state, 'Morgana Inkwell', "That book bites. Don't open it without the true ink.");
 }
 
+// The held shop time drives both the painted dial and its readable HUD label.
+export function shopTime(state) {
+  const hour = 11, minute = state.flags?.clock ? 59 : 47;
+  return { hour, minute, label: `${hour}:${String(minute).padStart(2, '0')}` };
+}
+
 export function say(state, speaker, text) {
   state.dialogue = { speaker, text };
   state.revision += 1;
