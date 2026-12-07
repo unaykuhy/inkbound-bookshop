@@ -579,7 +579,10 @@ export function paintDetail(c, state, view, time = 0, seed = 1) {
     cauldron(c, 663, 392, 3.5, time, state.flags?.trueInk || state.brew?.length > 1);
     bottle(c, 334, 377, 2.15, '#bedbc7', '#79a587');
     bottle(c, 955, 400, 1.6, '#9baf9c', '#183f3c');
+    // Place the entire silver feather above the bowl, clear of the recipe panel.
+    c.save(); c.translate(-104, -48);
     quill(c, 861, 287, 1.65, .42);
+    c.restore();
     parchment(c, 160, 133, 208, 110, random);
     c.fillStyle = '#3d5544'; c.font = '16px Georgia'; c.textAlign = 'center';
     c.fillText('The ink remembers its order.', 264, 159); c.font = '14px Georgia';
